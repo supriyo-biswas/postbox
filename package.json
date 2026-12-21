@@ -1,8 +1,7 @@
 {
-	"packageManager": "pnpm@10.33.0",
+	"packageManager": "pnpm@11.18.0",
 	"scripts": {
-		"server:dev": "nodemon -e go,toml --signal SIGTERM --exec go run . -- server",
-		"assets:dev": "npx parcel watch frontend/index.html --dist-dir api/dist --public-url /web",
+		"dev": "process-compose up",
 		"build": "rm -rf api/dist && npx parcel build frontend/index.html --dist-dir api/dist --public-url /web",
 		"prepare": "husky"
 	},

@@ -1,0 +1,8 @@
+version: "0.5"
+
+processes:
+  assets:
+    command: parcel watch frontend/index.html --dist-dir api/dist --public-url /web
+
+  server:
+    command: nodemon -e go,toml --signal SIGTERM --exec go run . -- server
