@@ -93,7 +93,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.27.3'
+          go-version: '1.27.5'
 
       - name: Install musl-tools for static linking
         run: sudo apt-get update && sudo apt-get install -y musl-tools
@@ -127,7 +127,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.27.3'
+          go-version: '1.27.5'
 
       - name: Install ARM64 Cross Compiler for musl
         run: sudo apt-get update && sudo apt-get install -y musl-tools gcc-aarch64-linux-gnu
@@ -163,7 +163,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.27.3'
+          go-version: '1.27.5'
 
       - name: Build darwin/arm64 binary
         run: >-
@@ -191,7 +191,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
-          go-version: '1.27.3'
+          go-version: '1.27.5'
 
       - name: Build windows/amd64 binary
         run: >
