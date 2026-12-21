@@ -166,7 +166,7 @@ Alpine.data('mailbox', () => ({
     this.mobileReader = showOnMobile
     if (this.currentMessage?.id === message.id && !this.messageError) return
     const request = ++this.bodyRequest
-    this.currentMessage = { ...message, textBody: '', htmlBody: '', attachments: [] }
+    this.currentMessage = { ...message, textBody: '', htmlBody: '', rawBody: null, rawLoading: false, rawError: '', attachments: [] }
     this.messageLoading = true
     this.messageError = ''
     this.bodyMode = message.html_body_size > 0 ? 'html' : 'text'
@@ -204,6 +204,21 @@ Alpine.data('mailbox', () => ({
       if (request === this.bodyRequest) this.messageError = error.message || String(error)
     } finally {
       if (request === this.bodyRequest) this.messageLoading = false
+    }
+  },
+
+  async showRaw () {
+    this.bodyMode = 'raw'
+    const message = this.currentMessage
+    if (message.rawBody !== null || message.rawLoading) return
+    message.rawLoading = true
+    message.rawError = ''
+    try {
+      message.rawBody = await this.client.get(`messages/${message.id}/body.eml`).text()
+    } catch (error) {
+      message.rawError = error.message || String(error)
+    } finally {
+      message.rawLoading = false
     }
   },
 
