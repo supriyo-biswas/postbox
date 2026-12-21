@@ -5,4 +5,9 @@ allowBuilds:
   msgpackr-extract: true
 overrides:
   nodemon>chokidar: 4.0.3
+  nodemon>minimatch: ^11.0.8
+  css-what: ^8.1.0
+  semver@6: ^6.3.2
+  # 1.4.14 rejects the options json-sourcemap (used by parcel) passes to it
+  '@mischnic/json-sourcemap>@lezer/lr': 1.4.11
   electron-to-chromium: 1.5.460

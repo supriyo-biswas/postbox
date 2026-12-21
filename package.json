@@ -7,18 +7,18 @@
 	},
 	"devDependencies": {
 		"@eslint/eslintrc": "^3.3.7",
-		"@tabler/icons-webfont": "^3.49.0",
-		"@tailwindcss/postcss": "^4.3.3",
-		"alpinejs": "3.17.4",
+		"@tabler/icons-webfont": "^3.60.0",
+		"@tailwindcss/postcss": "^4.3.5",
+		"alpinejs": "3.17.6",
 		"eslint": "^8.57.1",
 		"eslint-config-standard": "^17.1.0",
 		"husky": "^9.1.7",
 		"ky": "^1.14.3",
 		"nodemon": "^3.1.14",
 		"parcel": "^2.16.4",
-		"postcss": "^8.5.31",
+		"postcss": "^8.5.35",
 		"svgo": "^4.1.0",
-		"tailwindcss": "^4.3.3",
-		"timeago.js": "^4.0.2"
+		"tailwindcss": "^4.3.5",
+		"timeago.js": "^4.3.1"
 	}
 }
