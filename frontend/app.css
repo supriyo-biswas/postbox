@@ -481,12 +481,15 @@ h1 {
   font-weight: 600;
 }
 .reader-scroll {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   overflow-y: auto;
   min-height: 0;
   scrollbar-width: thin;
 }
 .message-header {
+  flex-shrink: 0;
   padding: 20px 24px 18px;
   border-bottom: 1px solid #edf0f5;
 }
@@ -557,6 +560,11 @@ h1 {
   text-align: right;
   flex-shrink: 0;
 }
+.message-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
 .text-body {
   padding: 20px 24px 24px;
   white-space: pre-wrap;
@@ -576,8 +584,7 @@ h1 {
 .html-body {
   display: block;
   width: 100%;
-  min-height: 320px;
-  height: 50vh;
+  flex: 1 0 320px;
   border: none;
   background: white;
 }

@@ -65,14 +65,14 @@
                             </header>
                             <div class="body-status" x-show="messageLoading" role="status"><i class="ti ti-loader-2 icon-spin" aria-hidden="true"></i> Loading message…</div>
                             <div class="body-status error-notice" x-show="messageError" role="alert"><p x-text="messageError"></p><button @click="openMessage(currentMessage)">Try again</button></div>
-                            <div x-show="!messageLoading && !messageError">
+                            <div class="message-body" x-show="!messageLoading && !messageError">
                                 <div class="text-body" x-show="bodyMode === 'text'" x-html="currentMessage.textBody"></div>
                                 <div x-show="bodyMode === 'raw'">
                                     <div class="body-status" x-show="currentMessage.rawLoading" role="status"><i class="ti ti-loader-2 icon-spin" aria-hidden="true"></i> Loading source…</div>
                                     <div class="body-status error-notice" x-show="currentMessage.rawError" role="alert"><p x-text="currentMessage.rawError"></p><button @click="showRaw()">Try again</button></div>
                                     <div class="text-body" x-show="currentMessage.rawBody !== null" x-text="currentMessage.rawBody"></div>
                                 </div>
-                                <template x-if="bodyMode === 'html'"><iframe class="html-body" title="HTML email content" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" :srcdoc="currentMessage.htmlBody"></iframe></template>
+                                <template x-if="bodyMode === 'html' && !messageLoading && !messageError"><iframe class="html-body" title="HTML email content" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" :srcdoc="currentMessage.htmlBody"></iframe></template>
                                 <section class="attachments" x-show="currentMessage.attachments.length"><h3><i class="ti ti-paperclip" aria-hidden="true"></i> Attachments <span x-text="'(' + currentMessage.attachments.length + ')'"></span></h3><div class="attachment-list"><template x-for="attachment in currentMessage.attachments" :key="attachment.id"><a class="attachment" :href="'/web/api/messages/' + currentMessage.id + '/attachments/' + attachment.id + '/download'" target="_blank" rel="noopener"><i class="ti ti-file-text" aria-hidden="true"></i><span><strong x-text="attachment.filename || '(Unnamed attachment)'"></strong><small x-text="attachment.attachment_human_size"></small></span><i class="ti ti-download" aria-hidden="true"></i></a></template></div></section>
                             </div>
                         </div>

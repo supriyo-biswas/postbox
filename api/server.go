@@ -27,10 +27,8 @@ func NewServer(db *gorm.DB) *Server {
 	s := &Server{
 		db:        db,
 		router:    r,
-		sanitizer: htmlsanitizer.NewHTMLSanitizer(),
+		sanitizer: newEmailSanitizer(),
 	}
-
-	s.sanitizer.GlobalAttr = []string{"style", "class", "id"}
 
 	r.Use(s.applyBodyLimit)
 	r.HandleFunc("/", s.indexHandler).Methods("GET")
